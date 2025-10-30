@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NASA Space Explorer</title>
+<link rel="stylesheet" href="style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bg-stars" aria-hidden="true"></div>
+<!-- HEADER -->
+<header class="hero" role="banner">
+<div class="hero-inner">
+<div class="brand">
+<img src="nasa-logo.png" alt="NASA logo" class="nasa-logo">
+<h1>NASA Space Explorer</h1>
+</div>
+<p class="subtitle">Discover the universe — one picture at a time.</p>
+</div>
+</header>
+<!-- STICKY COMMAND BAR -->
+<section class="command-bar" aria-label="Display controls">
+<form id="controls-form" class="cmd-inner">
+<button id="fetch-btn" class="btn primary" type="submit" style="grid-column: span 12; justify-self: center; width: 200px;">📡 Display Entries</button>
+<small class="hint" style="text-align: center;">Click to load all NASA APOD entries</small>
+</form>
+</section>
+<!-- MAIN -->
+<main id="main" class="container" role="main">
+<section class="card fact" aria-live="polite">
+<h2 class="eyebrow">🪐 Did You Know?</h2>
+<p id="random-fact" class="fact-text"></p>
+</section>
+<section id="gallery" class="gallery" aria-label="Space image gallery"></section>
+</main>
+<!-- MODAL -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+<div class="modal-backdrop" data-close-modal></div>
+<div class="modal-card" role="document">
+<button class="modal-close btn" aria-label="Close details" data-close-modal>&times;</button>
+<div class="modal-body">
+<div id="modal-media" class="modal-media" aria-live="polite"></div>
+<aside class="modal-meta">
+<h3 id="modal-title"></h3>
+<p id="modal-date" class="muted"></p>
+<p id="modal-expl"></p>
+<a id="modal-source" class="btn link" href="#" target="_blank" rel="noopener">View Original</a>
+</aside>
+</div>
+</div>
+</div>
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+<p>Data courtesy of NASA APOD • Educational use only</p>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>

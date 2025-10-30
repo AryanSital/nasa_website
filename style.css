@@ -1,0 +1,153 @@
+/* ===== NASA COLOR THEME ===== */
+:root{
+  --nasa-navy:#0B3D91;
+  --nasa-blue:#1E4DB7;
+  --nasa-red:#FC3D21;
+  --space-black:#050815;
+  --white:#ffffff;
+  --gray:#a9b3d6;
+  --card:#0b1430;
+  --card2:#101a3a;
+  --border:#1e2b5e;
+  --focus:#a5b4fc;
+}
+
+/* Base */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;
+  color:var(--white);
+  background: radial-gradient(circle at 80% 10%, rgba(11,61,145,.25), transparent 60%),
+              radial-gradient(circle at 20% 80%, rgba(252,61,33,.15), transparent 70%),
+              var(--space-black);
+  overflow-x:hidden;
+}
+/* Starfield */
+.bg-stars{
+  position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.9), transparent 60%),
+    radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,.5), transparent 60%);
+  animation: twinkle 6s ease-in-out infinite alternate;
+  opacity:.7;
+}
+@keyframes twinkle{to{opacity:1}}
+
+.container{max-width:1200px;margin:1.5rem auto;padding:0 1rem;display:grid;gap:1.25rem}
+
+/* Header / Hero */
+.hero{
+  border-bottom:2px solid var(--nasa-blue);
+  background: linear-gradient(90deg, rgba(11,61,145,.75), rgba(5,8,21,.95));
+  box-shadow:0 5px 25px rgba(0,0,0,.5);
+}
+.hero-inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:1.5rem 1rem}
+.brand{display:flex;align-items:center;gap:.75rem}
+.nasa-logo{height:60px;width:auto;border-radius:50%;background:#fff;padding:4px;box-shadow:0 0 10px rgba(255,255,255,.25)}
+.hero h1{margin:0;font-weight:800;font-size:2rem}
+.subtitle{margin:.35rem 0 0;color:var(--gray)}
+
+/* Sticky command bar */
+.command-bar{
+  position:sticky; top:0; z-index:10;
+  background:rgba(11,61,145,.88);
+  backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--nasa-red);
+}
+.cmd-inner{
+  max-width:1200px;margin:0 auto;padding:.75rem 1rem;
+  display:grid;grid-template-columns:repeat(12,1fr);gap:.75rem;align-items:end
+}
+.field{display:flex;flex-direction:column;gap:.3rem;grid-column:span 3}
+.field-wide{grid-column:span 4}
+label{font-weight:700;font-size:.9rem}
+input[type="date"],input[type="text"]{
+  background:rgba(255,255,255,.1);color:var(--white);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:10px;padding:.6rem .7rem;
+}
+input:focus{outline:none;border-color:var(--nasa-red);box-shadow:0 0 0 2px rgba(252,61,33,.4)}
+.btn{
+  border:none;cursor:pointer;font-weight:800;border-radius:12px;
+  padding:.7rem 1rem;transition:all .2s ease;
+}
+.btn.primary{background:linear-gradient(180deg,var(--nasa-red),#d23319);color:#fff}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.link{background:transparent;color:#90cdfd;text-decoration:underline}
+.hint{grid-column:1 / -1;color:var(--gray);font-size:.85rem}
+
+/* Cards & Fact */
+.card{
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1rem;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+.eyebrow{margin:.2rem 0 .5rem;color:var(--nasa-blue);font-weight:700}
+.fact-text{margin:0;font-size:1.1rem}
+
+/* Gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1rem;
+}
+.card.media{
+  position:relative;overflow:hidden;padding:0;border-radius:16px;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.card.media:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(0,0,0,.45)}
+.media-thumb{width:100%;aspect-ratio:16/11;object-fit:cover;display:block;transition:transform .35s ease}
+.card.media:hover .media-thumb{transform:scale(1.05)}
+.media-overlay{
+  position:absolute;left:0;right:0;bottom:0;padding:.8rem;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.7) 70%);
+}
+.media-title{margin:0 0 .2rem 0;font-size:1rem;font-weight:600}
+.media-date{margin:0;color:var(--gray);font-size:.9rem}
+
+/* Skeletons */
+.skeleton{position:relative;overflow:hidden;border-radius:16px;height:240px;background:#111a37}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);animation:shimmer 1.2s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+
+/* Modal */
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:100}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+.modal-card{
+  position:relative;max-width:1200px;margin:4vh auto;background:var(--card2);
+  border:1px solid var(--border);border-radius:16px;overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,.6);max-height:90vh;overflow-y:auto
+}
+.modal-close{
+  position:absolute;top:.5rem;right:.6rem;width:40px;height:40px;
+  background:#0f172a;border:1px solid var(--border);border-radius:10px;
+  font-size:1.1rem;color:#fff;cursor:pointer
+}
+.modal-body{display:grid;grid-template-columns:3fr 2fr}
+.modal-media{background:#000}
+.modal-media img,.modal-media iframe{display:block;width:100%;height:100%;object-fit:contain}
+.modal-meta{padding:1.5rem;font-size:1rem;line-height:1.6}
+.modal-meta h3{margin:.25rem 0 .5rem;color:var(--nasa-red);font-size:1.3rem}
+.muted{color:var(--gray)}
+
+/* Footer */
+.site-footer{
+  margin-top:2rem;padding:2rem 1rem;color:var(--gray);text-align:center;
+  border-top:2px solid var(--nasa-blue)
+}
+
+/* Responsive & a11y */
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:900px){
+  .field{grid-column:span 6}
+  .field-wide{grid-column:span 12}
+  .modal-body{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .field{grid-column:span 12}
+}
